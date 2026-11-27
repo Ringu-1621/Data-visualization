@@ -1,0 +1,66 @@
+
+/* Basic Page Design */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+}
+
+/* Header Design */
+header {
+    background-color: #263b80;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+/* Dashboard Layout */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 25px;
+}
+
+/* Chart Boxes */
+.chart-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #dddddd;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Chart Titles */
+.chart-box h2 {
+    text-align: center;
+    color: #263b80;
+    font-size: 20px;
+}
+
+/* Chart Size */
+.chart-box canvas {
+    width: 100%;
+    max-height: 300px;
+}
+
+/* Mobile Screen Design */
+@media (max-width: 700px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+}
