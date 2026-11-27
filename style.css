@@ -7,7 +7,7 @@ body {
     background-color: #f4f6f9;
 }
 
-/* Header Design */
+/* Header */
 header {
     background-color: #263b80;
     color: white;
@@ -15,16 +15,43 @@ header {
     padding: 25px;
 }
 
-header h1 {
-    margin: 0;
-    font-size: 30px;
+/* Dynamic Actions */
+.controls {
+    background: white;
+    margin: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
 }
 
-header p {
-    font-size: 16px;
+.controls input {
+    padding: 10px;
+    margin: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
 }
 
-/* Dashboard Layout */
+.controls button {
+    padding: 10px 15px;
+    margin: 5px;
+    background: #263b80;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.controls button:hover {
+    background: #4059aa;
+}
+
+#message {
+    color: green;
+    font-weight: bold;
+}
+
+/* Dashboard */
 .dashboard {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -32,35 +59,30 @@ header p {
     padding: 25px;
 }
 
-/* Chart Boxes */
 .chart-box {
-    background-color: white;
+    background: white;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid #dddddd;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
 }
 
-/* Chart Titles */
 .chart-box h2 {
     text-align: center;
     color: #263b80;
-    font-size: 20px;
 }
 
-/* Chart Size */
 .chart-box canvas {
     width: 100%;
     max-height: 300px;
 }
 
-/* Mobile Screen Design */
 @media (max-width: 700px) {
     .dashboard {
         grid-template-columns: 1fr;
     }
 
-    header h1 {
-        font-size: 22px;
+    .controls {
+        margin: 12px;
     }
 }
