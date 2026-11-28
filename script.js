@@ -1,8 +1,7 @@
 
-// Dynamic Data Visualization Dashboard
+// DATA VISUALIZATION DASHBOARD
 
 const labels = ["January", "February", "March", "April", "May"];
-
 const initialValues = [120, 190, 150, 220, 280];
 
 let chartLabels = [...labels];
@@ -10,94 +9,102 @@ let chartValues = [...initialValues];
 
 const charts = {};
 
-function createDashboardChart(id, type, data, options = {}) {
-    const canvas = document.getElementById(id);
+let colorIndex = 0;
 
-    charts[id] = createChart(id, type, data, options);
+const colorPalettes = [
+    ["#3498db", "#e74c3c", "#2ecc71", "#f39c12", "#9b59b6", "#1abc9c"],
+    ["#ff6384", "#36a2eb", "#ffce56", "#4bc0c0", "#9966ff", "#ff9f40"],
+    ["#2c3e50", "#16a085", "#8e44ad", "#d35400", "#2980b9", "#c0392b"]
+];
+
+// DISPLAY MESSAGE
+function showMessage(message) {
+    document.getElementById("message").textContent = message;
+    document.getElementById("uploadMessage").textContent = message;
 }
 
-// Bar Chart
-createDashboardChart("barChart", "bar", {
-    labels: [...chartLabels],
-    datasets: [{
-        label: "Monthly Sales",
-        data: [...chartValues],
-        backgroundColor: "blue"
-    }]
-});
+// GET COLORS
+function getColors() {
+    return colorPalettes[colorIndex % colorPalettes.length];
+}
 
-// Pie Chart
-createDashboardChart("pieChart", "pie", {
-    labels: ["CSE", "ECE", "EEE", "MECH"],
-    datasets: [{
-        data: [40, 25, 20, 15],
-        backgroundColor: ["red", "blue", "green", "orange"]
-    }]
-});
+// COMMON CHART DATA
+function getChartData() {
+    return {
+        labels: [...chartLabels],
+        datasets: [{
+            label: "Dashboard Data",
+            data: [...chartValues],
+            backgroundColor: chartLabels.map(
+                (_, i) => getColors()[i % getColors().length]
+            ),
+            borderColor: getColors()[0],
+            borderWidth: 2,
+            tension: 0.3,
+            fill: false
+        }]
+    };
+}
 
-// Line Chart
-createDashboardChart("lineChart", "line", {
-    labels: [...chartLabels],
-    datasets: [{
-        label: "Monthly Growth",
-        data: [20, 40, 35, 60, 80],
-        borderColor: "green",
-        tension: 0.3
-    }]
-});
+// CREATE ALL SIX CHARTS
+function createAllCharts() {
 
-// Doughnut Chart
-createDashboardChart("doughnutChart", "doughnut", {
-    labels: ["Completed", "Pending", "Remaining"],
-    datasets: [{
-        data: [60, 25, 15],
-        backgroundColor: ["green", "orange", "red"]
-    }]
-});
+    Object.values(charts).forEach(chart => chart.destroy());
 
-// Area Chart
-createDashboardChart("areaChart", "line", {
-    labels: [...chartLabels],
-    datasets: [{
-        label: "Website Visitors",
-        data: [100, 150, 130, 200, 250],
-        borderColor: "purple",
-        backgroundColor: "rgba(128, 0, 128, 0.2)",
-        fill: true,
-        tension: 0.3
-    }]
-});
+    Object.keys(charts).forEach(id => delete charts[id]);
 
-// Scatter Chart
-createDashboardChart("scatterChart", "scatter", {
-    datasets: [{
-        label: "Student Marks",
-        data: [
-            { x: 10, y: 20 },
-            { x: 20, y: 40 },
-            { x: 30, y: 35 },
-            { x: 40, y: 60 },
-            { x: 50, y: 80 }
-        ],
-        backgroundColor: "red"
-    }]
-});
+    charts.barChart = createChart(
+        "barChart", "bar", getChartData()
+    );
 
-// Update all charts
+    charts.pieChart = createChart(
+        "pieChart", "pie", getChartData()
+    );
+
+    charts.lineChart = createChart(
+        "lineChart", "line", getChartData()
+    );
+
+    charts.doughnutChart = createChart(
+        "doughnutChart", "doughnut", getChartData()
+    );
+
+    const areaData = getChartData();
+    areaData.datasets[0].fill = true;
+
+    charts.areaChart = createChart(
+        "areaChart", "line", areaData
+    );
+
+    charts.scatterChart = createChart(
+        "scatterChart",
+        "scatter",
+        {
+            datasets: [{
+                label: "Scatter Data",
+                data: chartValues.map((value, index) => ({
+                    x: index + 1,
+                    y: value
+                })),
+                backgroundColor: getColors()[0]
+            }]
+        }
+    );
+}
+
+// UPDATE ALL CHARTS
 function updateAllCharts() {
-    ["barChart", "lineChart", "areaChart"].forEach(id => {
-        charts[id].data.labels = [...chartLabels];
-        charts[id].data.datasets[0].data = [...chartValues];
-        charts[id].update();
-    });
+    createAllCharts();
 }
 
-// Add Data
+// ADD DATA
 function addData() {
-    const label = document.getElementById("dataLabel").value.trim();
-    const value = Number(document.getElementById("dataValue").value);
 
-    if (!label || document.getElementById("dataValue").value === "" || !Number.isFinite(value)) {
+    const label = document.getElementById("dataLabel").value.trim();
+    const input = document.getElementById("dataValue").value;
+    const value = Number(input);
+
+    if (!label || input === "" || !Number.isFinite(value)) {
         showMessage("Please enter a valid label and value.");
         return;
     }
@@ -106,34 +113,34 @@ function addData() {
     chartValues.push(value);
 
     updateAllCharts();
-    showMessage("New data added successfully!");
 
     document.getElementById("dataLabel").value = "";
     document.getElementById("dataValue").value = "";
+
+    showMessage("New data added successfully!");
 }
 
-// Update Last Data
+// UPDATE LAST DATA
 function updateData() {
-    if (chartValues.length === 0) {
-        showMessage("No data available to update.");
-        return;
-    }
 
-    const valueInput = document.getElementById("dataValue").value;
+    const input = document.getElementById("dataValue").value;
 
-    if (valueInput === "" || !Number.isFinite(Number(valueInput))) {
+    if (chartValues.length === 0 || input === "" ||
+        !Number.isFinite(Number(input))) {
         showMessage("Enter a valid new value.");
         return;
     }
 
-    chartValues[chartValues.length - 1] = Number(valueInput);
+    chartValues[chartValues.length - 1] = Number(input);
 
     updateAllCharts();
+
     showMessage("Last data updated successfully!");
 }
 
-// Delete Last Data
+// DELETE LAST DATA
 function deleteData() {
+
     if (chartValues.length === 0) {
         showMessage("No data available to delete.");
         return;
@@ -143,19 +150,157 @@ function deleteData() {
     chartValues.pop();
 
     updateAllCharts();
+
     showMessage("Last data deleted successfully!");
 }
 
-// Reset Data
+// RESET DATA
 function resetData() {
+
     chartLabels = [...labels];
     chartValues = [...initialValues];
 
     updateAllCharts();
+
     showMessage("Data reset successfully!");
 }
 
-// Display Message
-function showMessage(message) {
-    document.getElementById("message").textContent = message;
+// CHANGE COLORS
+function changeColors() {
+
+    colorIndex = (colorIndex + 1) % colorPalettes.length;
+
+    updateAllCharts();
+
+    showMessage("Chart colors changed successfully!");
 }
+
+// PARSE CSV
+function parseCSV(text) {
+
+    const rows = text.trim().split(/\r?\n/);
+
+    if (rows.length < 2) {
+        throw new Error("CSV must contain headers and data.");
+    }
+
+    const data = rows.slice(1).map(row => {
+
+        const columns = row.split(",");
+
+        return {
+            label: columns[0].trim(),
+            value: Number(columns[1])
+        };
+
+    }).filter(item =>
+        item.label && Number.isFinite(item.value)
+    );
+
+    return data;
+}
+
+// VALIDATE IMPORTED DATA
+function applyImportedData(data) {
+
+    if (!Array.isArray(data) || data.length === 0) {
+        throw new Error("No valid data found.");
+    }
+
+    const validData = data.map(item => ({
+        label: String(
+            item.label ?? item.Month ?? item.name ?? ""
+        ).trim(),
+        value: Number(
+            item.value ?? item.Sales ?? item.amount
+        )
+    })).filter(item =>
+        item.label && Number.isFinite(item.value)
+    );
+
+    if (validData.length === 0) {
+        throw new Error("Please provide valid labels and numbers.");
+    }
+
+    chartLabels = validData.map(item => item.label);
+    chartValues = validData.map(item => item.value);
+
+    updateAllCharts();
+
+    showMessage("Data uploaded successfully!");
+}
+
+// UPLOAD CSV, JSON AND EXCEL
+function uploadCSV() {
+
+    const fileInput = document.getElementById("csvFile");
+    const file = fileInput.files[0];
+
+    if (!file) {
+        showMessage("Please select a file first.");
+        return;
+    }
+
+    const extension = file.name.split(".").pop().toLowerCase();
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+
+        try {
+
+            let data = [];
+
+            if (extension === "csv") {
+
+                data = parseCSV(event.target.result);
+
+                applyImportedData(data);
+
+            } else if (extension === "json") {
+
+                data = JSON.parse(event.target.result);
+
+                applyImportedData(data);
+
+            } else if (extension === "xlsx" || extension === "xls") {
+
+                const workbook = XLSX.read(event.target.result, {
+                    type: "array"
+                });
+
+                const sheet = workbook.Sheets[workbook.SheetNames[0]];
+
+                data = XLSX.utils.sheet_to_json(sheet);
+
+                applyImportedData(data);
+
+            } else {
+
+                throw new Error("Unsupported file type.");
+            }
+
+        } catch (error) {
+
+            showMessage("Upload Error: " + error.message);
+        }
+    };
+
+    reader.onerror = function() {
+        showMessage("Unable to read file.");
+    };
+
+    if (extension === "xlsx" || extension === "xls") {
+        reader.readAsArrayBuffer(file);
+    } else {
+        reader.readAsText(file);
+    }
+}
+
+// START DASHBOARD
+document.addEventListener("DOMContentLoaded", function() {
+
+    createAllCharts();
+
+    showMessage("Dashboard is ready!");
+
+});
