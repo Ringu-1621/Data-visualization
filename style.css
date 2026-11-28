@@ -1,62 +1,74 @@
 
-/* Basic Page Design */
-body {
+* {
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+    box-sizing: border-box;
 }
 
-/* Header */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
 header {
-    background-color: #263b80;
+    background: #263b80;
     color: white;
     text-align: center;
     padding: 25px;
 }
 
-/* Dynamic Actions */
+header h1 {
+    margin-bottom: 10px;
+}
+
+main {
+    padding: 25px;
+}
+
 .controls {
     background: white;
-    margin: 25px;
     padding: 20px;
+    margin-bottom: 25px;
     border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.controls input {
+.controls h2 {
+    color: #263b80;
+    margin-bottom: 15px;
+}
+
+input {
     padding: 10px;
-    margin: 8px;
+    margin: 8px 5px 8px 0;
     border: 1px solid #ccc;
-    border-radius: 5px;
+    border-radius: 6px;
 }
 
-.controls button {
-    padding: 10px 15px;
-    margin: 5px;
+button {
     background: #263b80;
     color: white;
     border: none;
-    border-radius: 5px;
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
-.controls button:hover {
-    background: #4059aa;
+button:hover {
+    background: #172653;
 }
 
-#message {
-    color: green;
-    font-weight: bold;
+#message, #uploadMessage {
+    margin-top: 12px;
+    color: #263b80;
 }
 
-/* Dashboard */
 .dashboard {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
-    padding: 25px;
 }
 
 .chart-box {
@@ -64,17 +76,18 @@ header {
     padding: 20px;
     border-radius: 12px;
     border: 1px solid #ddd;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-width: 0;
 }
 
 .chart-box h2 {
-    text-align: center;
     color: #263b80;
+    margin-bottom: 15px;
+    text-align: center;
 }
 
 .chart-box canvas {
-    width: 100%;
-    max-height: 300px;
+    max-width: 100%;
 }
 
 @media (max-width: 700px) {
@@ -82,7 +95,7 @@ header {
         grid-template-columns: 1fr;
     }
 
-    .controls {
-        margin: 12px;
+    main {
+        padding: 12px;
     }
 }
